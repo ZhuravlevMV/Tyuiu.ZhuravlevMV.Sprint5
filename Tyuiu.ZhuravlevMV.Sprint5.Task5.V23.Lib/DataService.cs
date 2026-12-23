@@ -13,6 +13,7 @@ namespace Tyuiu.ZhuravlevMV.Sprint5.Task5.V23.Lib
             double min = double.MaxValue;
             foreach (string t in tokens)
             {
+                if (!t.Contains('.') && !t.Contains(',')) continue;
                 if (double.TryParse(t.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double val))
                 {
                     if (val < min) min = val;
